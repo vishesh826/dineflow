@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { @apply bg-navy-950 text-slate-100 antialiased; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-white/10 bg-navy-800/70 backdrop-blur p-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-gradient-to-r from-brand-500 to-brand-600 text-navy-950 hover:brightness-110 shadow-lg shadow-brand-600/20; }
+  .btn-ghost { @apply btn border border-white/15 text-slate-100 hover:bg-white/5; }
+  .btn-danger { @apply btn bg-red-500/15 text-red-300 border border-red-500/30 hover:bg-red-500/25; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-navy-900 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/60; }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-400; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
+
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
